@@ -23,7 +23,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav
-      className="card-funky"
+      className="card-funky navbar-container"
       style={{
         position: 'fixed',
         top: '16px',
@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
           <Radio size={24} color="var(--accent-primary)" />
         </motion.div>
         <span
-          className="glitch-text"
+          className="glitch-text logo-text"
           data-text="ANTIGRAV.WEB"
           style={{
             fontFamily: 'var(--font-heading)',
@@ -128,7 +128,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         <button
-          className="btn-funky"
+          className="btn-funky hide-on-mobile"
           style={{ padding: '8px 16px', fontSize: '0.85rem' }}
         >
           CLICKS: {score}
@@ -145,6 +145,11 @@ export const Navbar: React.FC = () => {
 
       <style>
         {[
+          '@media (max-width: 767px) {',
+          '  .hide-on-mobile { display: none !important; }',
+          '  .navbar-container { padding: 12px 16px !important; }',
+          '  .logo-text { font-size: 1.1rem !important; }',
+          '}',
           '@media (min-width: 768px) {',
           '  .desktop-nav-menu { display: flex !important; }',
           '  .desktop-status-pill { display: flex !important; }',

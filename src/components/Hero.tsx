@@ -101,7 +101,7 @@ export const Hero: React.FC = () => {
             variants={itemVariants}
             style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(3rem, 8vw, 5.5rem)',
+              fontSize: 'clamp(2.5rem, 12vw, 5.5rem)',
               fontWeight: 800,
               lineHeight: 0.9,
               letterSpacing: '-2px',
@@ -109,6 +109,7 @@ export const Hero: React.FC = () => {
               color: 'var(--text-primary)',
               textAlign: 'left',
               margin: 0,
+              wordBreak: 'break-word',
             }}
           >
             MAKING <br />
@@ -144,6 +145,7 @@ export const Hero: React.FC = () => {
 
           <motion.div
             variants={itemVariants}
+            className="hero-buttons"
             style={{
               display: 'flex',
               gap: '15px',
@@ -158,7 +160,7 @@ export const Hero: React.FC = () => {
 
             <a href="#bento-section" style={{ textDecoration: 'none' }}>
               <button
-                className="btn-funky"
+                className="btn-funky btn-outline"
                 style={{
                   background: 'transparent',
                   color: 'var(--text-primary)',
@@ -176,7 +178,8 @@ export const Hero: React.FC = () => {
             variants={itemVariants}
             style={{
               display: 'flex',
-              gap: '30px',
+              gap: '15px',
+              flexWrap: 'wrap',
               marginTop: '10px',
               fontFamily: 'var(--font-mono)',
               fontSize: '0.85rem',
@@ -262,6 +265,15 @@ export const Hero: React.FC = () => {
       </motion.div>
 
       <style>{`
+        @media (max-width: 767px) {
+          .hero-buttons button {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          .hero-buttons a {
+            width: 100% !important;
+          }
+        }
         @media (min-width: 992px) {
           .hero-grid {
             grid-template-columns: 1.2fr 0.8fr !important;
