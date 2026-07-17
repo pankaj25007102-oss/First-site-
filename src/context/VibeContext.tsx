@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type VibeType = 'cyber' | 'acid' | 'retro';
+export type VibeType = 'cyber' | 'acid' | 'retro' | 'joy';
 
 export interface VibeConfig {
   id: VibeType;
@@ -43,6 +43,16 @@ const VIBE_CONFIGS: Record<VibeType, VibeConfig> = {
     meshNoise: 0.3,
     meshWireframe: false,
     buttonLabel: 'Vapor Mode Activated',
+  },
+  joy: {
+    id: 'joy',
+    name: 'Bubblegum Joy',
+    slogan: 'SEROTONIN OVERFLOW // MAX ENERGY',
+    meshColor: '#ffea00', // Bright Yellow
+    meshSpeed: 3.5,
+    meshNoise: 2.0,
+    meshWireframe: false,
+    buttonLabel: 'Joy Mode Activated',
   },
 };
 

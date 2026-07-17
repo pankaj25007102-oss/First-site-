@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { VibeSelector } from './components/VibeSelector';
 import { BentoGrid } from './components/BentoGrid';
+import { IdentityCard } from './components/IdentityCard';
 import { Footer } from './components/Footer';
 import './App.css';
 
@@ -24,6 +25,7 @@ const AppContent: React.FC = () => {
       <Hero />
       <VibeSelector />
       <BentoGrid />
+      <IdentityCard />
       <Footer />
     </>
   );

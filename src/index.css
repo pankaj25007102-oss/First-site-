@@ -85,6 +85,22 @@ html, body {
   --btn-radius: 12px;
 }
 
+/* Joy Theme Variables */
+[data-vibe="joy"] {
+  --bg-primary: #ffb6c1; /* Light Pink */
+  --bg-secondary: #ff69b4; /* Hot Pink */
+  --accent-primary: #ffd700; /* Yellow */
+  --accent-secondary: #00ffff; /* Cyan */
+  --accent-tertiary: #ff1493; /* Deep Pink */
+  --text-primary: #ffffff;
+  --text-secondary: #ffe4e1;
+  --border-color: #ffffff;
+  --shadow-color: #ffd700;
+  --card-border: 4px dashed #ffffff;
+  --card-shadow: 10px 10px 0px #00ffff;
+  --btn-radius: 30px;
+}
+
 /* BODY APPLY STYLES */
 body {
   background-color: var(--bg-primary);
@@ -178,6 +194,13 @@ body {
               radial-gradient(circle at 60% 80%, rgba(0, 255, 170, 0.1) 0%, transparent 40%);
 }
 
+[data-vibe="joy"] .gradient-bg {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 234, 0, 0.3) 0%, transparent 60%),
+              radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(255, 20, 147, 0.2) 0%, transparent 50%);
+  animation: gradientMove 10s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+
 /* GEN-Z PUNCHY BUTTONS */
 .btn-funky {
   background: var(--accent-primary);
@@ -229,6 +252,19 @@ body {
 [data-vibe="retro"] .btn-funky:hover {
   transform: scale(1.05);
   box-shadow: 6px 6px 0px var(--accent-tertiary);
+}
+
+/* Joy buttons style for Joy Theme */
+[data-vibe="joy"] .btn-funky {
+  border: 3px solid #ffffff;
+  box-shadow: 4px 4px 0px #00ffff;
+  border-radius: 30px;
+  color: #ff1493;
+}
+[data-vibe="joy"] .btn-funky:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 8px 8px 0px #ffd700;
+  background: #ffffff;
 }
 
 /* GLASSMORPHIC CARD CLASS */

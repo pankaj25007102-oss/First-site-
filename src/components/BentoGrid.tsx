@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Terminal, Cpu, Database, Compass, CheckCircle2 } from 'lucide-react';
 import { useVibe } from '../context/VibeContext';
 import { useMousePosition } from '../hooks/useMousePosition';
+import { motion } from 'framer-motion';
+import { useAudio } from '../hooks/useAudio';
 import confetti from 'canvas-confetti';
 
 interface TerminalLine {
@@ -12,6 +14,8 @@ interface TerminalLine {
 export const BentoGrid: React.FC = () => {
   const { activeVibe, config, score } = useVibe();
   const mouse = useMousePosition();
+  const { playSound } = useAudio();
+  const constraintsRef = useRef(null);
 
   const [terminalInput, setTerminalInput] = useState('');
   const [terminalHistory, setTerminalHistory] = useState<TerminalLine[]>([
@@ -26,6 +30,8 @@ export const BentoGrid: React.FC = () => {
     e.preventDefault();
     const cmd = terminalInput.trim().toLowerCase();
     if (!cmd) return;
+
+    playSound('click');
 
     const newLines: TerminalLine[] = [
       { text: 'guest@antigrav.web:~$ ' + cmd, type: 'input' },
@@ -58,12 +64,14 @@ export const BentoGrid: React.FC = () => {
             config.slogan,
           type: 'success',
         });
+        playSound('hover');
         break;
       case 'hack':
         newLines.push({
           text: 'ACCESS GRANTED. MATRIX DEPLOYED.',
           type: 'success',
         });
+        playSound('sparkle');
         confetti({
           particleCount: 80,
           spread: 80,
@@ -75,6 +83,7 @@ export const BentoGrid: React.FC = () => {
         setTerminalInput('');
         return;
       default:
+        playSound('error');
         newLines.push({
           text: 'ERROR: Command "' + cmd + '" not recognized. Try "help".',
           type: 'error',
@@ -117,11 +126,12 @@ export const BentoGrid: React.FC = () => {
             fontFamily: 'var(--font-mono)',
           }}
         >
-          [VIBE_COORDINATION_GRID_LOADED]
+          [VIBE_COORDINATION_GRID_LOADED] — DRAG CARDS TO REARRANGE
         </p>
       </div>
 
       <div
+        ref={constraintsRef}
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(1, 1fr)',
@@ -130,12 +140,17 @@ export const BentoGrid: React.FC = () => {
         className="bento-layout"
       >
         {/* Card 1: Interactive Terminal */}
-        <div
+        <motion.div
+          drag
+          dragConstraints={constraintsRef}
+          whileDrag={{ scale: 1.02, zIndex: 10 }}
+          onDragStart={() => playSound('hover')}
           className="card-funky terminal-card"
           style={{
             display: 'flex',
             flexDirection: 'column',
             minHeight: '320px',
+            cursor: 'grab',
           }}
         >
           <div
@@ -249,15 +264,20 @@ export const BentoGrid: React.FC = () => {
               }}
             />
           </form>
-        </div>
+        </motion.div>
 
         {/* Card 2: Mouse Tracker */}
-        <div
+        <motion.div
+          drag
+          dragConstraints={constraintsRef}
+          whileDrag={{ scale: 1.05, zIndex: 10 }}
+          onDragStart={() => playSound('hover')}
           className="card-funky"
           style={{
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            cursor: 'grab',
           }}
         >
           <div
@@ -319,15 +339,20 @@ export const BentoGrid: React.FC = () => {
           >
             [FEEDING_DATA_TO_GL_SHADERS]
           </div>
-        </div>
+        </motion.div>
 
         {/* Card 3: Live Stats Counter */}
-        <div
+        <motion.div
+          drag
+          dragConstraints={constraintsRef}
+          whileDrag={{ scale: 1.05, zIndex: 10 }}
+          onDragStart={() => playSound('hover')}
           className="card-funky"
           style={{
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            cursor: 'grab',
           }}
         >
           <div
@@ -382,16 +407,21 @@ export const BentoGrid: React.FC = () => {
             <CheckCircle2 size={12} />
             <span>SYNC_STATE: OK</span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Card 4: Spec Sheets */}
-        <div
+        <motion.div
+          drag
+          dragConstraints={constraintsRef}
+          whileDrag={{ scale: 1.05, zIndex: 10 }}
+          onDragStart={() => playSound('hover')}
           className="card-funky spec-card"
           style={{
             textAlign: 'left',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            cursor: 'grab',
           }}
         >
           <div>
@@ -460,7 +490,7 @@ export const BentoGrid: React.FC = () => {
           <div style={{ marginTop: '20px', fontSize: '0.8rem', opacity: 0.6 }}>
             v1.0.0-production.build
           </div>
-        </div>
+        </motion.div>
       </div>
 
       <style>
@@ -480,3 +510,4 @@ export const BentoGrid: React.FC = () => {
     </section>
   );
 };
+

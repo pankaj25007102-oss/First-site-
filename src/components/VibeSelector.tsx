@@ -1,13 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, Zap, Flame, RotateCcw } from 'lucide-react';
+import { ShieldAlert, Zap, Flame, RotateCcw, Smile } from 'lucide-react';
 import { useVibe, type VibeType } from '../context/VibeContext';
 import confetti from 'canvas-confetti';
+import { useAudio } from '../hooks/useAudio';
 
 export const VibeSelector: React.FC = () => {
   const { activeVibe, setVibe, config } = useVibe();
+  const { playSound } = useAudio();
 
   const handleVibeClick = (vibeId: VibeType) => {
+    playSound('success');
     setVibe(vibeId);
 
     const colors =
@@ -15,11 +18,13 @@ export const VibeSelector: React.FC = () => {
         ? ['#ff007f', '#00f0ff', '#a000ff']
         : vibeId === 'acid'
           ? ['#b5ff14', '#00ffff', '#ff6c00']
-          : ['#ff00ea', '#ffb800', '#00ffaa'];
+          : vibeId === 'retro'
+            ? ['#ff00ea', '#ffb800', '#00ffaa']
+            : ['#ff69b4', '#ffd700', '#00ffff']; // Joy
 
     confetti({
-      particleCount: 50,
-      spread: 60,
+      particleCount: 80,
+      spread: 70,
       origin: { y: 0.8 },
       colors: colors,
     });
@@ -33,13 +38,16 @@ export const VibeSelector: React.FC = () => {
         return <Flame size={18} />;
       case 'retro':
         return <RotateCcw size={18} />;
+      case 'joy':
+        return <Smile size={18} />;
     }
   };
 
   const vibesList: { id: VibeType; desc: string }[] = [
-    { id: 'cyber', desc: 'Neon Cyberpunk / Glitch Grid' },
-    { id: 'acid', desc: 'Neo-Brutalist Slime / Sharp Solid' },
-    { id: 'retro', desc: 'CRT Y2K / Vapor Sunset' },
+    { id: 'cyber', desc: 'Neon Cyberpunk' },
+    { id: 'acid', desc: 'Neo-Brutalist Slime' },
+    { id: 'retro', desc: 'CRT Y2K' },
+    { id: 'joy', desc: 'Bubblegum Joy' },
   ];
 
   return (
