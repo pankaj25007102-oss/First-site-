@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&family=Syne:wght@700;800&display=swap');
+
+/* GLOBAL RESETS & GENERAL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* THEMES CONFIGURATION */
+:root {
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  /* Cyber Punk default */
+  --bg-primary: #08090f;
+  --bg-secondary: rgba(13, 15, 26, 0.7);
+  --accent-primary: #ff007f;
+  --accent-secondary: #00f0ff;
+  --accent-tertiary: #a000ff;
+  --text-primary: #ffffff;
+  --text-secondary: #8c96a8;
+  --border-color: rgba(255, 0, 127, 0.4);
+  --shadow-color: rgba(0, 240, 255, 0.2);
+  --card-border: 1px solid rgba(255, 0, 127, 0.3);
+  --card-shadow: 0 0 20px var(--shadow-color);
+  --btn-radius: 4px;
+}
+
+/* Cyber Theme Variables */
+[data-vibe="cyber"] {
+  --bg-primary: #08090f;
+  --bg-secondary: rgba(13, 15, 26, 0.75);
+  --accent-primary: #ff007f;
+  --accent-secondary: #00f0ff;
+  --accent-tertiary: #a000ff;
+  --text-primary: #ffffff;
+  --text-secondary: #8c96a8;
+  --border-color: rgba(255, 0, 127, 0.4);
+  --shadow-color: rgba(0, 240, 255, 0.2);
+  --card-border: 1px solid rgba(255, 0, 127, 0.3);
+  --card-shadow: 0 0 25px var(--shadow-color);
+  --btn-radius: 4px;
+}
+
+/* Acid Theme Variables */
+[data-vibe="acid"] {
+  --bg-primary: #0a0e08;
+  --bg-secondary: #141b10;
+  --accent-primary: #b5ff14;
+  --accent-secondary: #00ffff;
+  --accent-tertiary: #ff6c00;
+  --text-primary: #dfffdf;
+  --text-secondary: #7fa17f;
+  --border-color: #b5ff14;
+  --shadow-color: #000000;
+  --card-border: 3px solid #b5ff14;
+  --card-shadow: 6px 6px 0px #000000;
+  --btn-radius: 0px; /* brutalist look */
+}
+
+/* Retro Theme Variables */
+[data-vibe="retro"] {
+  --bg-primary: #2b1035;
+  --bg-secondary: #3b174a;
+  --accent-primary: #ff00ea;
+  --accent-secondary: #ffb800;
+  --accent-tertiary: #00ffaa;
+  --text-primary: #fff2fc;
+  --text-secondary: #b394b9;
+  --border-color: #ff00ea;
+  --shadow-color: #000000;
+  --card-border: 2px solid #00ffaa;
+  --card-shadow: 8px 8px 0px rgba(255, 0, 234, 0.3);
+  --btn-radius: 12px;
+}
+
+/* BODY APPLY STYLES */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ROOT LAYOUT OVERWRITE */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* SCROLLBAR CUSTOMIZATION */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* CRT SCANLINE OVERLAY FOR RETRO VIBE */
+.crt-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+
+[data-vibe="retro"] .crt-overlay {
+  display: block;
+  animation: flicker 0.15s infinite;
+}
+
+/* BACKDROP SCANGRID FOR ACID THEME */
+.acid-grid {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(181, 255, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 255, 20, 0.04) 1px, transparent 1px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-vibe="acid"] .acid-grid {
+  display: block;
+}
+
+/* GRADIENT BACKGROUND SHIFT */
+.gradient-bg {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 0, 127, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 70% 60%, rgba(0, 240, 255, 0.08) 0%, transparent 40%);
+  z-index: -2;
+  pointer-events: none;
+  animation: gradientMove 25s infinite alternate linear;
+}
+
+[data-vibe="acid"] .gradient-bg {
+  background: radial-gradient(circle at 20% 30%, rgba(181, 255, 20, 0.12) 0%, transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(255, 108, 0, 0.08) 0%, transparent 40%);
+}
+
+[data-vibe="retro"] .gradient-bg {
+  background: radial-gradient(circle at 40% 40%, rgba(255, 184, 0, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 60% 80%, rgba(0, 255, 170, 0.1) 0%, transparent 40%);
+}
+
+/* GEN-Z PUNCHY BUTTONS */
+.btn-funky {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--btn-radius);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.btn-funky:hover {
+  transform: translateY(-4px);
+  background: var(--accent-secondary);
+  color: #000;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn-funky:active {
+  transform: translateY(-1px);
+}
+
+/* Neo-brutalist buttons style for Acid Theme */
+[data-vibe="acid"] .btn-funky {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px #000;
+}
+[data-vibe="acid"] .btn-funky:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+  background: var(--accent-secondary);
+}
+
+/* Retro buttons style for Retro Theme */
+[data-vibe="retro"] .btn-funky {
+  border: 1px solid var(--accent-tertiary);
+  box-shadow: 4px 4px 0px var(--accent-secondary);
+}
+[data-vibe="retro"] .btn-funky:hover {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 0px var(--accent-tertiary);
+}
+
+/* GLASSMORPHIC CARD CLASS */
+.card-funky {
+  background: var(--bg-secondary);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.card-funky:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* ANIMATIONS */
+@keyframes gradientMove {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-10%, 10%) rotate(10deg);
+  }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* GLITCH TEXT EFFECTS */
+.glitch-text {
+  position: relative;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--accent-secondary);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--accent-primary), 0 2px var(--accent-tertiary);
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 66px, 0); }
+  10% { clip: rect(85px, 9999px, 5px, 0); }
+  20% { clip: rect(34px, 9999px, 55px, 0); }
+  30% { clip: rect(77px, 9999px, 90px, 0); }
+  40% { clip: rect(12px, 9999px, 120px, 0); }
+  50% { clip: rect(98px, 9999px, 30px, 0); }
+  60% { clip: rect(45px, 9999px, 78px, 0); }
+  70% { clip: rect(10px, 9999px, 40px, 0); }
+  80% { clip: rect(80px, 9999px, 95px, 0); }
+  90% { clip: rect(3px, 9999px, 20px, 0); }
+  100% { clip: rect(70px, 9999px, 85px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 15px, 0); }
+  15% { clip: rect(5px, 9999px, 98px, 0); }
+  30% { clip: rect(110px, 9999px, 30px, 0); }
+  45% { clip: rect(32px, 9999px, 85px, 0); }
+  60% { clip: rect(88px, 9999px, 42px, 0); }
+  75% { clip: rect(15px, 9999px, 110px, 0); }
+  90% { clip: rect(54px, 9999px, 5px, 0); }
+  100% { clip: rect(90px, 9999px, 75px, 0); }
+}
+
+/* 3D CANVAS WRAPPER */
+.canvas-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.canvas-interactive {
+  pointer-events: auto !important;
+}
+
+/* MARQUEE TEXT RUNNING */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--accent-primary);
+  display: flex;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
